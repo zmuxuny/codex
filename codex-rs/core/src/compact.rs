@@ -229,7 +229,9 @@ async fn run_compact_task_inner_impl(
                     tokio::time::sleep(delay).await;
                     continue;
                 } else {
-                    let event = EventMsg::Error(e.to_error_event(/*message_prefix*/ None));
+                    let event = EventMsg::Error(
+                        e.to_error_event(Some("Error running local compact task".to_string())),
+                    );
                     sess.send_event(&turn_context, event).await;
                     return Err(e);
                 }
